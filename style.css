@@ -91,18 +91,6 @@ html {
     transform-origin: center;
 }
 
-.left-panel .extext5 {
-    position: absolute;
-    top: 550px;
-    left: -82px;
-    width: 500px;
-    height: 15px;
-    background: url("image/extext5.png") center center no-repeat;
-    background-size: contain;
-    /* Animation Props */
-    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    transform-origin: center;
-}
 
 /* Collapsed State for Animation */
 .text-collapsed {
