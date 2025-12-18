@@ -1,0 +1,282 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body,
+html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: sans-serif;
+}
+
+.container {
+    display: flex;
+    width: 100%;
+    height: 100%;
+}
+
+/* Left Panel */
+.left-panel {
+    width: 66.66%;
+    background-color: #f0f0f0;
+    position: relative;
+    overflow: hidden;
+}
+
+.left-panel .title {
+    position: absolute;
+    top: 20px;
+    left: 30px;
+    width: 500px;
+    height: 150px;
+    background: url("image/title.png") center center no-repeat;
+    background-size: contain;
+    /* Animation Props */
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform-origin: center;
+}
+
+.left-panel .extext1 {
+    position: absolute;
+    top: 170px;
+    left: -135px;
+    width: 500px;
+    height: 15px;
+    background: url("image/extext1.png") center center no-repeat;
+    background-size: contain;
+    /* Animation Props */
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform-origin: center;
+}
+
+.left-panel .extext2 {
+    position: absolute;
+    top: 220px;
+    left: 30px;
+    width: 500px;
+    height: 100px;
+    background: url("image/extext2.png") center center no-repeat;
+    background-size: contain;
+    /* Animation Props */
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform-origin: center;
+}
+
+.left-panel .extext3 {
+    position: absolute;
+    top: 320px;
+    left: 35px;
+    width: 500px;
+    height: 100px;
+    background: url("image/extext3.png") center center no-repeat;
+    background-size: contain;
+    /* Animation Props */
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform-origin: center;
+}
+
+.left-panel .extext4 {
+    position: absolute;
+    top: 420px;
+    left: 35px;
+    width: 500px;
+    height: 100px;
+    background: url("image/extext4.png") center center no-repeat;
+    background-size: contain;
+    /* Animation Props */
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform-origin: center;
+}
+
+.left-panel .extext5 {
+    position: absolute;
+    top: 550px;
+    left: -82px;
+    width: 500px;
+    height: 15px;
+    background: url("image/extext5.png") center center no-repeat;
+    background-size: contain;
+    /* Animation Props */
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform-origin: center;
+}
+
+/* Collapsed State for Animation */
+.text-collapsed {
+    transform: scaleY(0);
+}
+
+/* SVG Styling */
+svg {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    z-index: 10;
+    /* Receipt on top */
+}
+
+.left-panel .title,
+.left-panel .extext1,
+.left-panel .extext2,
+.left-panel .extext3,
+.left-panel .extext4,
+.left-panel .extext5 {
+    z-index: 5;
+    /* Text below receipt */
+}
+
+.receipt-path {
+    fill: none;
+    stroke: #ffffff;
+    stroke-width: 30px;
+    /* Wide tape */
+    stroke-linecap: butt;
+    stroke-linejoin: round;
+    /* Drop shadow for depth */
+    filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.receipt-text {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 10px;
+    fill: #333;
+    font-weight: bold;
+}
+
+/* Detailed Information inside Receipt */
+.receipt h2 {
+    font-size: 10px;
+    margin: 5px 0;
+    text-transform: uppercase;
+    border-bottom: 1px dashed #333;
+    padding-bottom: 3px;
+}
+
+.receipt .info-row {
+    display: flex;
+    justify-content: space-between;
+    margin: 2px 0;
+}
+
+.receipt .label {
+    font-weight: bold;
+    color: #555;
+}
+
+.receipt .val {
+    text-align: right;
+    max-width: 60%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Right Panel */
+.right-panel {
+    width: 33.33%;
+    background-color: #7ed6ed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.player-wrapper {
+    position: relative;
+    width: 360px;
+    /* Standard mobile width approx */
+    height: 640px;
+    /* Standard mobile height approx */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Device Frame */
+.device-frame {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 20;
+    /* Above video, below swipe */
+    pointer-events: none;
+    object-fit: contain;
+}
+
+/* Video Container */
+.video-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 95%;
+    height: 95%;
+    z-index: 10;
+    /* Behind device frame */
+    border-radius: 20px;
+    /* Rounded corners */
+    overflow: hidden;
+    background: #000;
+}
+
+.video-player {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.5s ease-in-out;
+}
+
+/* State Classes for Transitions */
+.video-player.active {
+    transform: translateY(0);
+    z-index: 2;
+}
+
+.video-player.next {
+    transform: translateY(100%);
+    z-index: 1;
+}
+
+.video-player.prev {
+    transform: translateY(-100%);
+    z-index: 1;
+}
+
+.video-player.slide-up-out {
+    transform: translateY(-100%);
+}
+
+.video-player.slide-down-out {
+    transform: translateY(100%);
+}
+
+/* Swipe Overlay */
+.swipe-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 30;
+    /* Top most */
+    background: transparent;
+    cursor: grab;
+}
+
+.swipe-overlay:active {
+    cursor: grabbing;
+}
+
+/* Start Overlay Transitions */
+.start-overlay-hidden {
+    transform: translateY(-100%);
+    pointer-events: none;
+}
